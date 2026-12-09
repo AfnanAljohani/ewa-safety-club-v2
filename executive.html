@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وضع العرض التنفيذي · نادي السلامة</title>
+<meta name="claude:search" content="A full-screen executive presentation of a student safety club for academy leadership and sponsors: ten consulting-style slides covering the club, structure, key numbers, initiatives, achievements, innovation, impact and next steps. Arrow keys move between slides; printable to PDF.">
+<link rel="icon" href="assets/img/safety-club-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+/* Consulting-grade deck: white slides, action titles, sources on every slide, one accent. */
+:root{--ink:#132A33;--mute:#5B727A;--line:#D9E4E6;--teal:#005B60;--teal2:#1D9C9E;--y:#FFD000;--night:#071D27;--red:#E5484D}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0B1E26;font:16px/1.5 "IBM Plex Sans Arabic","Manrope",sans-serif;color:var(--ink);overflow:hidden}
+html[lang=en] body{font-family:"Manrope","IBM Plex Sans Arabic",sans-serif}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px;border-radius:8px}
+.viewport{position:fixed;inset:0 0 64px;overflow:hidden}
+.deck{width:1280px;height:720px;position:absolute;left:50%;top:50%;transform-origin:center}
+@media (max-width:640px){#fs{display:none}.ctrl{gap:6px;padding:0 10px}.ctrl .prog{display:none}}
+.slide{position:absolute;inset:0;background:#fff;padding:56px 72px 48px;display:none;grid-template-rows:auto auto minmax(0,1fr) auto;gap:0;border-radius:6px;overflow:hidden}
+.slide.on{display:grid}
+.sl-top{display:flex;justify-content:space-between;align-items:center;font:700 13px "Manrope",sans-serif;color:var(--mute);letter-spacing:.04em}
+.sl-top .logos{display:flex;align-items:center;gap:12px}.sl-top .academy-logo{height:30px;width:auto}.sl-top .club-logo{width:40px;height:40px}.sl-top .lk-div{width:1px;height:26px;background:currentColor;opacity:.3}
+.cover-lock{display:flex;align-items:center;gap:24px;margin-bottom:34px}.cover-lock .academy-logo{height:60px;width:auto}.cover-lock .club-logo{width:96px;height:96px}.cover-lock .lk-div{width:1px;height:56px;background:#F2F7F7;opacity:.3}
+.sl-top .k{display:flex;gap:10px;align-items:center}
+.sl-top .bar{width:28px;height:6px;background:repeating-linear-gradient(-45deg,var(--y) 0 5px,transparent 5px 10px)}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+.title{font-size:38px;font-weight:700;margin-top:22px;padding-bottom:18px;border-bottom:2px solid var(--ink);max-width:28em}
+.content{padding-top:28px;min-height:0}
+.src{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.cols{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:36px;height:100%}
+.kpi{border-top:4px solid var(--teal);padding-top:16px}
+.kpi b{display:block;font:800 72px/1 "Manrope",sans-serif;color:var(--teal);letter-spacing:-.02em}
+.kpi.hl b{color:var(--ink)}
+.kpi.hl{border-color:var(--y)}
+.kpi span{display:block;font-size:18px;font-weight:600;margin-top:10px}
+.kpi small{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.lst{display:grid;gap:0}
+.lst div{display:grid;grid-template-columns:9em minmax(0,1fr) 12em;gap:20px;padding-block:13px;border-bottom:1px solid var(--line);font-size:17px;align-items:baseline}
+.lst div:first-child{border-top:1px solid var(--line)}
+.lst time{font-weight:700;color:var(--teal)}
+.lst span{color:var(--mute);font-size:14.5px}
+.box{background:#F2F7F7;border-radius:4px;padding:22px 24px}
+.box h3{font-size:20px;margin-bottom:8px}
+.box p{margin:0;font-size:16px;color:#3E565E}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--teal);background:#E0F0F0;padding:2px 10px;border-radius:99px;margin-bottom:10px}
+.bar-r{display:grid;grid-template-columns:12em minmax(0,1fr) 3em;gap:14px;align-items:center;margin-bottom:12px;font-size:16px}
+.bar-r i{display:block;height:20px;background:var(--c,var(--teal2));width:var(--w)}
+.bar-r b{font:800 16px "Manrope",sans-serif;text-align:end}
+.so{background:var(--y);padding:16px 20px;font-weight:700;font-size:17px;border-radius:4px;margin-top:18px}
+.cover{background:var(--night);color:#F2F7F7;grid-template-rows:auto minmax(0,1fr) auto}
+.cover .sl-top{color:#A9C0C6}
+.cover h1{font-size:80px;font-weight:700;letter-spacing:-.02em}
+.cover h1 i{font-style:normal;color:var(--y)}
+.cover .sub{font:700 30px "Manrope",sans-serif;color:var(--y);margin-top:12px}
+.cover p{font-size:20px;color:#C4D6DA;max-width:34em;margin-top:22px}
+.cover .src{border-color:rgba(130,173,190,.25);color:#A9C0C6}
+.cover .stripe{position:absolute;inset-inline:0;bottom:0;height:16px;background:repeating-linear-gradient(-45deg,var(--y) 0 18px,var(--night) 18px 36px)}
+.org{display:grid;justify-items:center;gap:0}
+.node{border:2px solid var(--ink);padding:14px 26px;text-align:center;min-width:260px;background:#fff}
+.node b{display:block;font-size:20px}.node span{color:var(--mute);font-size:14px}
+.node.top{background:var(--night);color:#fff;border-color:var(--night)}.node.top span{color:#A9C0C6}
+.vl{width:2px;height:30px;background:var(--ink)}
+.ctrl{position:fixed;bottom:0;inset-inline:0;height:64px;display:flex;align-items:center;gap:10px;padding:0 18px;color:#F2F7F7}
+.ctrl button{white-space:nowrap;min-width:44px;height:44px;border-radius:999px;border:1px solid rgba(130,173,190,.35);padding:0 14px;font-weight:700;font-size:14px}
+.ctrl button:hover{border-color:var(--y)}
+.ctrl .pg{font:700 14px "Manrope",sans-serif;min-width:5em;text-align:center}
+.ctrl .prog{flex:1;height:4px;background:rgba(130,173,190,.25);border-radius:2px;overflow:hidden}
+.ctrl .prog i{display:block;height:100%;background:var(--y);width:0;transition:width .3s}
+.ctrl a{color:#F2F7F7;font-size:14px}
+.msg{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:var(--y);color:#0B1E26;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;display:none}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;height:auto;background:#fff}
+  .viewport{position:static;display:block}
+  .deck{transform:none!important;width:1280px;height:auto;position:static}
+  .slide{position:relative;display:grid!important;height:720px;page-break-after:always;break-after:page;border-radius:0}
+  .ctrl,.msg{display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="viewport"><div class="deck" id="deck" aria-live="polite"></div></div>
+<div class="ctrl">
+  <a href="index.html" id="exit">خروج</a>
+  <button type="button" id="prev" aria-label="Previous">‹</button>
+  <span class="pg" id="pg"></span>
+  <button type="button" id="next" aria-label="Next">›</button>
+  <span class="prog"><i id="prog"></i></span>
+  <button type="button" id="lang">EN</button>
+  <button type="button" id="fs">ملء الشاشة</button>
+  <button type="button" id="pdf">تصدير PDF</button>
+</div>
+<div class="msg" id="msg"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/characters.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), esc = SC.esc;
+let lang = SC.pref.get("lang", "ar") === "en" ? "en" : "ar", cur = 0;
+const n = v => SC.num(v, lang);
+function slides() {
+  const ar = lang === "ar", T = SC.T[lang];
+  const top = (k, cover) => `<div class="sl-top"><span class="k"><span class="bar"></span>${ar ? "نادي السلامة · أكاديمية الطاقة والمياه" : "Safety Club · Energy & Water Academy"}</span><span class="k">${k}${cover ? "" : `<span class="logos">${SC.academy("ink")}<i class="lk-div"></i>${SC.mark()}</span>`}</span></div>`;
+  const src = s => `<div class="src"><span>${ar ? "المصدر" : "Source"}: ${s}</span><span>EWA Safety Club · 2026</span></div>`;
+  const S = [];
+  S.push(`<section class="slide cover">${top("", true)}<div style="align-self:center"><div class="cover-lock">${SC.academy("white")}<i class="lk-div"></i>${SC.mark()}</div><h1>${ar ? "السلامة تبدأ بنا" : "Safety Starts With Us"}<i>.</i></h1><div class="sub" dir="${ar ? "ltr" : "rtl"}" style="text-align:${ar ? "right" : "left"}">${ar ? "Safety Starts With Us." : "السلامة تبدأ بنا."}</div><p>${esc(T.heroText)}</p></div>${src(ar ? "عرض تعريفي للإدارة التنفيذية والشركاء · ديسمبر ٢٠٢٦" : "Briefing for executive leadership and partners · December 2026")}<span class="stripe"></span></section>`);
+  S.push(`<section class="slide">${top(n("01"))}<h2 class="title">${ar ? "نادٍ طلابي يحوّل ملاحظات السلامة إلى بيانات موثقة وإجراءات متابَعة" : "A trainee club that turns safety observations into documented data and follow-up action"}</h2>
+    <div class="content cols" style="--n:2"><div><p style="font-size:20px;color:#3E565E;margin:0">${esc(T.aboutText)}</p><p style="font-size:17px;color:#3E565E;margin-top:18px">${esc(T.roleText)}</p></div>
+    <div style="display:grid;gap:18px;align-content:start">${[[12, ar ? "عضوًا" : "members"], [36, ar ? "ملاحظة موثقة في أول جولة" : "findings documented in the first round"], [369, ar ? "شخصًا شاركوا في تمرين الإخلاء" : "people in the evacuation drill"]].map(([v, l], i) => `<div class="kpi ${i === 2 ? "hl" : ""}" style="display:flex;gap:18px;align-items:baseline;padding-top:12px"><b style="font-size:54px">${n(v)}</b><span style="margin:0">${l}</span></div>`).join("")}</div></div>${src(ar ? "سجل النادي، تقرير جولة التشييك، تقرير تمرين الإخلاء" : "Club log, safety check report, evacuation drill report")}</section>`);
+  S.push(`<section class="slide">${top(n("02"))}<h2 class="title">${ar ? "رؤيتنا أن تكون السلامة عادة يومية، لا قائمة قوانين" : "Our vision: safety as a daily habit, not a list of rules"}</h2>
+    <div class="content cols" style="--n:2"><div style="display:grid;gap:16px;align-content:start"><div class="box"><span class="tag">${esc(T.vision)}</span><p style="font-size:19px">${esc(T.visionText)}</p></div><div class="box"><span class="tag">${esc(T.mission)}</span><p style="font-size:19px">${esc(T.missionText)}</p></div></div>
+    <div class="lst">${SC.VALUES.map(v => `<div style="grid-template-columns:6em minmax(0,1fr)"><time>${v.k}</time><b>${esc(v[lang][0])}<br><span>${esc(v[lang][1])}</span></b></div>`).join("")}</div></div>${src(esc(T.draft))}</section>`);
+  S.push(`<section class="slide">${top(n("03"))}<h2 class="title">${ar ? "هيكل واضح: قيادة من الأكاديمية وفريق ميداني من المتدربين" : "A clear structure: academy leadership and a trainee field team"}</h2>
+    <div class="content"><div class="org"><div style="display:flex;gap:18px">${SC.STRUCTURE.slice(0, 2).map(x => `<div class="node top"><b>${esc(x[lang][0])}</b><span>${esc(x[lang][1])}</span></div>`).join("")}</div>${SC.STRUCTURE.slice(2).map((x, i, arr) => `<div class="vl"></div><div class="node" ${i === arr.length - 1 ? 'style="border-style:dashed"' : ""}><b>${esc(x[lang][0])}</b><span>${esc(x[lang][1])}</span></div>`).join("")}</div>
+    <p style="text-align:center;color:var(--mute);margin-top:24px">${esc(T.committeesNote)}</p></div>${src(ar ? "سجل النادي" : "Club log")}</section>`);
+  const k4 = [[12, ar ? "عضو" : "members", ar ? "سجل النادي" : "Club log"], [36, ar ? "ملاحظة سلامة" : "safety findings", ar ? "١١ منها عالية الأولوية" : "11 of them high priority"], [369, ar ? "شخص تم إخلاؤهم" : "people evacuated", ar ? "من ٥ مباني" : "from 5 buildings"], [3, ar ? "تقارير موثقة" : "documented reports", ar ? "٣٤ صفحة موثقة" : "34 documented pages"]];
+  S.push(`<section class="slide">${top(n("04"))}<h2 class="title">${ar ? "في أسبوع واحد: ٩ مواقع مُفحوصة، ٣٦ ملاحظة، و٣٦٩ شخصًا في تمرين إخلاء" : "In one week: 9 locations inspected, 36 findings and 369 people in an evacuation drill"}</h2>
+    <div class="content cols" style="--n:4">${k4.map(([v, l, s], i) => `<div class="kpi ${i === 2 ? "hl" : ""}"><b>${n(v)}</b><span>${l}</span><small>${s}</small></div>`).join("")}</div>${src(ar ? "تقارير الجولات ٢٨–٢٩ سبتمبر ٢٠٢٦، تقرير تمرين الإخلاء ٣٠ سبتمبر ٢٠٢٦" : "Inspection reports 28–29 Sep 2026, evacuation drill report 30 Sep 2026")}</section>`);
+  S.push(`<section class="slide">${top(n("05"))}<h2 class="title">${ar ? "ثلاث مبادرات حوّلت الوعي إلى ممارسة ميدانية" : "Three initiatives turned awareness into field practice"}</h2>
+    <div class="content cols" style="--n:3">${["safety-check-2026", "evacuation-drill", "saleem-salma"].map(id => { const a = SC.ACHIEVEMENTS.find(x => x.id === id), c = a[lang]; return `<div class="box"><span class="tag">${esc(SC.fmtDate(a.date, lang))}</span><h3>${esc(c.t)}</h3><p>${esc(c.results)}</p></div>`; }).join("")}</div>${src(ar ? "متحف الإنجازات" : "Achievement museum")}</section>`);
+  S.push(`<section class="slide">${top(n("06"))}<h2 class="title">${ar ? "كل إنجاز موثق بتاريخه وأسماء أصحابه" : "Every achievement is documented with its date and owners"}</h2>
+    <div class="content lst">${SC.ACHIEVEMENTS.map(a => `<div><time>${esc(SC.fmtDate(a.date, lang))}</time><b>${esc(a[lang].t)}</b><span>${esc(a[lang].owners)}</span></div>`).join("")}</div>${src(ar ? "متحف الإنجازات · المنصة الداخلية" : "Achievement museum · internal platform")}</section>`);
+  const v = SC.ACHIEVEMENTS.find(x => x.id === "ewa-safety-vision")[lang];
+  S.push(`<section class="slide">${top(n("07"))}<h2 class="title">${ar ? "الابتكار: أدوات رقمية تساند جولات التشييك وتحفظ حقوق الأفكار" : "Innovation: digital tools that support inspections and protect idea credit"}</h2>
+    <div class="content cols" style="--n:3"><div class="box"><span class="tag">${esc(v.tag)}</span><h3>${esc(v.t)}</h3><p>${esc(v.idea)}</p></div>
+    <div class="box"><span class="tag">${ar ? "قيد التطوير" : "In development"}</span><h3>${ar ? "مساعدا السلامة سليم وسلامة" : "Saleem & Salma assistants"}</h3><p>${ar ? "مساعد محادثة يجيب من مصادر النادي المعتمدة فقط ويحيل الطوارئ للقنوات الرسمية." : "A chat assistant answering only from approved club sources and referring emergencies to official channels."}</p></div>
+    <div class="box"><span class="tag">IdeaVault</span><h3>${ar ? "بنك الأفكار" : "Idea bank"}</h3><p>${ar ? "رقم مرجعي وسجل تعديلات وشهادة توثيق داخلية لكل فكرة، دون ادعاء تسجيل رسمي للملكية الفكرية." : "A reference number, edit history and internal certificate for every idea, without claiming formal IP registration."}</p></div></div>${src(ar ? "مختبر الابتكار" : "Innovation lab")}</section>`);
+  S.push(`<section class="slide">${top(n("08"))}<h2 class="title">${ar ? "العلامات الأرضية والعوائق تمثل أكثر من نصف الملاحظات" : "Floor markings and obstructions account for over half of all findings"}</h2>
+    <div class="content cols" style="--n:2"><div>${SC.CATS.map(c => `<div class="bar-r" style="--w:${c.n / 12 * 100}%;--c:${c.n >= 7 ? "#005B60" : "#9FC9CB"}"><span>${esc(c[lang])}</span><i></i><b>${n(c.n)}</b></div>`).join("")}</div>
+    <div>${SC.DRILL.map(d => { const [m, s] = d.t.split(":").map(Number); return `<div class="bar-r" style="--w:${(m * 60 + s) / 133 * 100}%;--c:${d.max ? "#E5484D" : "#9FC9CB"}"><span>${ar ? "إخلاء مبنى" : "Evacuating building"} ${d.b}</span><i></i><b>${d.t}</b></div>`; }).join("")}
+    <div class="so">${ar ? "الأولوية العاجلة: الطفايات الفارغة ومسارات الإخلاء، ومنع التكدس عند أبواب مبنى E." : "Urgent priority: empty extinguishers and evacuation routes, and preventing crowding at Building E's doors."}</div></div></div>${src(ar ? "تقرير جولة التشييك، تقرير تمرين الإخلاء" : "Safety check report, evacuation drill report")}</section>`);
+  S.push(`<section class="slide">${top(n("09"))}<h2 class="title">${ar ? "الخطوات القادمة: استكمال التشييك وتكرار التمرين وقياس التحسن" : "Next steps: complete the inspection, repeat the drill and measure improvement"}</h2>
+    <div class="content cols" style="--n:2"><div class="lst">${(ar ? ["استكمال تشييك قاعة غازي القصيبي والعيادة وداخل مبنى C", "تكرار تمرين الإخلاء وقياس الزمن لتحسينه", "وضع طرق لمنع التكدس عند الأبواب، خصوصًا في مبنى E", "تفعيل المنصة الداخلية وبنك الأفكار لأعضاء النادي"] : ["Complete inspection of Ghazi Al-Qusaibi Hall, the clinic and inside Building C", "Repeat the evacuation drill and time it to improve", "Put measures in place to prevent crowding at doors, especially Building E", "Activate the internal platform and IdeaVault for club members"]).map((t, i) => `<div style="grid-template-columns:3em minmax(0,1fr)"><time>${n(i + 1)}</time><b>${t}</b></div>`).join("")}</div>
+    <div style="display:grid;gap:16px;align-content:start"><div class="box"><h3>${ar ? "الشركاء" : "Partners"}</h3><p>${ar ? "لا توجد شراكات مسجلة بعد. نرحب بالشركات الراعية لدعم التمارين والتوعية." : "No partnerships recorded yet. We welcome sponsors to support drills and awareness."}</p></div>
+    <div class="box" style="background:var(--night);color:#fff"><h3>${ar ? "تواصل معنا" : "Contact"}</h3><p style="color:#C4D6DA">${ar ? "عبر بوابة أعضاء نادي السلامة أو إدارة النادي: م. عمر تنكر وم. أمجاد الحربي." : "Through the Safety Club members portal or club leadership: Eng. Omar Tankar and Eng. Amjad Al-Harbi."}</p></div></div></div>${src(ar ? "توصيات تقرير تمرين الإخلاء وتقرير جولة التشييك" : "Evacuation drill and safety check recommendations")}</section>`);
+  return S;
+}
+function render() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  $("#deck").innerHTML = slides().join("");
+  $("#lang").textContent = lang === "ar" ? "EN" : "ع";
+  $("#exit").textContent = lang === "ar" ? "خروج" : "Exit";
+  $("#fs").textContent = lang === "ar" ? "ملء الشاشة" : "Fullscreen";
+  $("#pdf").textContent = lang === "ar" ? "تصدير PDF" : "Export PDF";
+  $("#prev").textContent = lang === "ar" ? "›" : "‹"; $("#next").textContent = lang === "ar" ? "‹" : "›";
+  go(cur);
+}
+function go(i) {
+  const all = document.querySelectorAll(".slide"); cur = Math.max(0, Math.min(all.length - 1, i));
+  all.forEach((s, j) => s.classList.toggle("on", j === cur));
+  $("#pg").textContent = `${n(cur + 1)} / ${n(all.length)}`;
+  $("#prog").style.width = ((cur + 1) / all.length * 100) + "%";
+}
+function fit() { const s = Math.min(innerWidth / 1300, (innerHeight - 76) / 740); $("#deck").style.transform = `translate(-50%,-50%) scale(${s})`; }
+const fwd = () => go(cur + 1), back = () => go(cur - 1);
+$("#next").onclick = fwd; $("#prev").onclick = back;
+document.addEventListener("keydown", e => {
+  if (["ArrowRight", "ArrowLeft"].includes(e.key)) { const toNext = (e.key === "ArrowLeft") === (lang === "ar"); toNext ? fwd() : back(); }
+  if (e.key === " " || e.key === "PageDown") { e.preventDefault(); fwd(); }
+  if (e.key === "PageUp") back();
+  if (e.key === "Home") go(0); if (e.key === "End") go(99);
+  if (e.key === "Escape" && !document.fullscreenElement) location.href = "index.html";
+});
+let tx = null;
+addEventListener("touchstart", e => tx = e.touches[0].clientX, { passive: true });
+addEventListener("touchend", e => { if (tx == null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) ((d > 0) === (lang === "ar") ? fwd() : back()); tx = null; });
+$("#lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; SC.pref.set("lang", lang); render(); };
+$("#fs").onclick = async () => { try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); } catch (e) { note(lang === "ar" ? "ملء الشاشة غير متاح هنا" : "Fullscreen isn't available here"); } };
+$("#pdf").onclick = () => { try { window.print(); } catch (e) { note(lang === "ar" ? "الطباعة غير متاحة في هذه المعاينة. افتح العرض من الموقع المنشور." : "Printing isn't available in this preview. Open the deck from the published site."); } };
+function note(t) { const m = $("#msg"); m.textContent = t; m.style.display = "block"; setTimeout(() => m.style.display = "none", 3000); }
+addEventListener("resize", fit);
+render(); fit();
+}
+</script>
+</body>
+</html>
