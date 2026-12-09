@@ -6,7 +6,7 @@ const esc = SC.esc;
 const $ = s => document.querySelector(s);
 const app = $("#app");
 let lang = document.documentElement.lang === "en" ? "en" : "ar";
-let sb = null, me = null, profiles = [], committees = [];
+let sb = null, me = null, profiles = [], committees = [], demo = null;
 
 const D = {
  ar: { hq: "Safety Club HQ", sub: "بوابة أعضاء نادي السلامة", dashboard: "لوحة التحكم", impact: "المتحف والأثر", tasks: "المهام والمشاريع", meetings: "الاجتماعات", initiatives: "المبادرات والفعاليات", ideas: "بنك الأفكار", achievements: "الإنجازات", members: "الأعضاء", library: "المكتبة الرقمية", reports: "مركز التقارير", audit: "سجل العمليات", assistant: "المساعد الذكي", site: "الموقع العام",
@@ -93,6 +93,13 @@ function modal(title, body, { onSave, saveLabel, extra = "" } = {}) {
 async function boot() {
   applyDoc();
   const verify = location.hash.match(/^#verify-([0-9a-f-]{36})$/i);
+  if (window.SC_PREVIEW) {
+    demo = await import("./demo-client.js");
+    sb = demo.createClient();
+    if (verify) return verifyView(verify[1]);
+    sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_IN") start(); if (ev === "SIGNED_OUT") loginView(lang === "ar" ? "هذه معاينة: اكتب أي بريد وكلمة مرور للدخول من جديد." : "Preview: enter any email and password to sign back in."); });
+    return start();
+  }
   if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY) return verify ? verifyView(verify[1]) : setupView();
   try {
     const mod = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm");
@@ -112,7 +119,7 @@ function bindGateLang(fn) { const b = $("#gLang"); if (b) b.onclick = () => { la
 
 function setupView() {
   app.innerHTML = `<div class="gate">${gateArt()}<div class="gate-form">${gateBrand()}<h1>${t("setupT")}</h1><p class="muted">${t("setupP")}</p><ol>${t("setup").map(s => `<li>${s}</li>`).join("")}</ol>
-    <p class="small muted">docs/01-setup.md</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="../index.html">${t("site")}</a>${langToggle()}</div>${madeBy()}</div></div>`;
+    <p class="small muted">docs/01-setup.md</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn y" href="preview.html">${lang === "ar" ? "شاهد معاينة البوابة" : "View the portal preview"}</a><a class="btn" href="../index.html">${t("site")}</a>${langToggle()}</div>${madeBy()}</div></div>`;
   bindGateLang(setupView);
 }
 function loginView(msg = "", bad = false) {
@@ -164,10 +171,12 @@ function shell() {
      <div class="me"><span class="av">${esc(init)}</span><div style="min-width:0"><b>${esc(nm(me.id))}</b><small>${esc(t("roles." + me.role))}</small></div></div>
      <button class="btn sm" id="so" style="background:transparent;color:#C9DADE;border-color:rgba(130,173,190,.3)">${t("signout")}</button>
      <a class="made" href="https://www.linkedin.com/in/afnan-aljohani-0b5a70315" target="_blank" rel="noopener">Made by Afnan Aljohani</a>
-   </aside><div class="main"><header class="top"><button class="ib menu" id="menu" aria-label="Menu">${ic("lines")}</button><h1 id="vt"></h1>
+   </aside><div class="main">${window.SC_PREVIEW ? `<div class="demo-bar"><b>${lang === "ar" ? "نسخة معاينة" : "Preview"}</b><span>${lang === "ar" ? "بيانات تجريبية للعرض فقط، وأي تعديل يرجع لما تحدّث الصفحة. تسجيل الدخول الحقيقي يتفعّل بعد ربط قاعدة البيانات." : "Sample data for demonstration only; changes reset on reload. Real sign-in activates once the database is connected."}</span>
+     <label class="demo-role">${lang === "ar" ? "اعرض كـ" : "View as"}<select id="demoRole">${Object.entries(D[lang].roles).map(([k, v]) => `<option value="${k}" ${k === me.role ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label></div>` : ""}<header class="top"><button class="ib menu" id="menu" aria-label="Menu">${ic("lines")}</button><h1 id="vt"></h1>
      <div class="sp"><button class="ib" id="thm" aria-label="${t("theme")}">${ic("moon")}</button><button class="btn sm" id="lng">${t("langB")}</button></div></header>
      <section class="view" id="view"></section></div></div>`;
   $("#so").onclick = () => sb.auth.signOut();
+  const dr = $("#demoRole"); if (dr) dr.onchange = () => { demo.setRole(dr.value); me.role = dr.value; const p = profiles.find(x => x.id === me.id); if (p) p.role = dr.value; shell(); route(); };
   $("#menu").onclick = () => $("#side").classList.toggle("open");
   $("#side").addEventListener("click", e => { if (e.target.closest("a.nv")) $("#side").classList.remove("open"); });
   $("#thm").onclick = () => { const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; SC.applyTheme(n); SC.pref.set("ptheme", n); };
