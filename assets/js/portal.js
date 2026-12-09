@@ -94,7 +94,7 @@ async function boot() {
   applyDoc();
   const verify = location.hash.match(/^#verify-([0-9a-f-]{36})$/i);
   if (window.SC_PREVIEW) {
-    demo = await import("./demo-client.js");
+    demo = await import("./demo-client.js?v=20261209c");
     sb = demo.createClient();
     if (verify) return verifyView(verify[1]);
     sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_IN") start(); if (ev === "SIGNED_OUT") loginView(lang === "ar" ? "هذه معاينة: اكتب أي بريد وكلمة مرور للدخول من جديد." : "Preview: enter any email and password to sign back in."); });
