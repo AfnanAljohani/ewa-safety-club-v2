@@ -5,5 +5,5 @@ window.SC_CONFIG = {
   SUPABASE_URL: "",        // e.g. "https://abcd1234.supabase.co"
   SUPABASE_ANON_KEY: "",   // Project Settings → API → anon public key
   ASSISTANT_FUNCTION: "assistant", // Supabase Edge Function name (holds the AI key server-side)
-  SITE_URL: ""             // public address after publishing, used in QR codes
+  SITE_URL: "https://afnanaljohani.github.io/ewa-safety-club-v2" // public address, used in QR codes
 };
